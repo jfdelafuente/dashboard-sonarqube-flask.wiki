@@ -82,19 +82,42 @@ In this section, we’re laying the foundation for deploying our application to 
 Finally, we’ll enable billing so you can unlock the cloud services needed for deployment.
 
 - Step 1: Create or Sign in to a Google Cloud Account 🌐
-- Step 2: Create a New Google Cloud Project 🏗️
+- Step 2: Create a New Google Cloud 🏗️
 - Step 3: Access Your New Project 🛠️
 - Step 4: Link A Billing Account To Your Project 💳
 
 ### Create a Google Cloud Service Account to Enable Deployment of the Application to Google Cloud Run via the CD Pipeline 🚀
 
-Step 1: Open the Service Accounts Page
-Step 2: Create a New Service Account
-Step 3: Assign Necessary Roles (Permissions)
-Step 4: Skip Granting Users Access to the Service Account
-Step 5: Generate a Service Account Key 🔑
-Step 6: Add the Service Account Key to GitHub Secrets 🔒
-Step 7: Adding External Variables to the GitHub Repository 🔧
+- Step 1: Open the Service Accounts Page
+- Step 2: Create a New Service Account
+- Step 3: Assign Necessary Roles (Permissions)
+- Step 4: Skip Granting Users Access to the Service Account
+- Step 5: Generate a Service Account Key 🔑
+- Step 6: Add the Service Account Key to GitHub Secrets 🔒
+- Step 7: Adding External Variables to the GitHub Repository 🔧
+- Extra : Enabling the Service Usage API on the Google Cloud Project 🌐
 
+
+
+### Create the Staging Branch and Merge the Feature Branch into It (Continuous Integration and Continuous Delivery) 🌟
+
+When changes from the feature/ci-cd-pipeline branch are merged into the staging branch, we complete the Continuous Integration (CI) process, and the workflow ci-pipeline.yml will run. This ensures that the changes made in the feature branch are tested and integrated into a shared branch.
+
+Once the pull request (PR) is merged into staging, the Continuous Delivery (CD) pipeline automatically triggers, deploying the application to the staging environment. This simulates how updates are tested in a safe environment before being pushed to production
+
+
+#### Create the staging Branch on the Remote Repository
+#### Merge Your Feature Branch into the Staging Branch via a Pull Request (PR)
+
+Step 1: Commit Local Changes on Your Feature Branch
+Step 2: Push Your Feature Branch Changes to the Remote Repository
+Step 3: Create a Pull Request to Merge the Feature Branch into Staging
+
+<tag>
+The Continuous Integration (CI) Process
+The CI process begins when a Pull Request is made to the staging branch. It triggers the GitHub Actions workflow defined in the .github/workflows/ci-pipeline.yml file. The workflow runs the necessary steps to set up the environment, install dependencies, and build the Node.js application.
+
+It then runs automated tests (using npm test) to ensure that the changes do not break any functionality in the codebase. If all these steps are completed successfully, the CI pipeline confirms that the feature branch is stable and ready to be merged into the staging branch for further testing and deployment.
+</tag>
 
 
