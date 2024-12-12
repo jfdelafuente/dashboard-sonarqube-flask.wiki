@@ -1,0 +1,42 @@
+Welcome to the dashboard-sonarqube-flask wiki!
+
+Vamos a detallar las distintas formas de desplegar la aplicacion dashboard-sonarquebe-flask
+
+## ✨ Start the app in Docker
+
+> **Step 1** - Download the code from the GH repository (using `GIT`) 
+
+```bash
+# Get the code
+git clone https://github.com/jfdelafuente/dashboard-sonarqube-flask.git
+cd dashboard-sonarqube-flask
+```
+
+> **Step 2** - Edit `.env` and set `DEBUG=True`. This will activate the `SQLite` persistance.
+
+```txt
+DEBUG=True
+```
+
+> **Step 3** - Start the APP in `Docker`
+
+```bash
+docker build -t flask-image .
+docker images
+docker run -d -it --name flaskapp -p 5005:5005 flask-image
+docker exec -it flaskapp bash
+```
+
+Visit `http://localhost:5005` in your browser. The app should be up & running.
+
+## ✨ Start the app in Docker-Compose
+
+Realizamos los pasos 1 y 2 indicados en el punto anterior
+
+> **Step 3** - Start the APP in `Docker Compose`
+
+```bash
+docker-compose up --build 
+```
+
+Visit `http://localhost:5005` in your browser. The app should be up & running.
