@@ -42,5 +42,5 @@ docker-compose up --build
 Visit `http://localhost:5005` in your browser. The app should be up & running.
 
 
-## ✨ Integración CI/CD con Github Actions
+## ✨ Integración CI/CD con Github Actions [link](https://github.com/jfdelafuente/dashboard-sonarqube-flask/wiki/CI-CD-con-Github-Actions)
 
