@@ -133,7 +133,7 @@ Once you have successfully merged your pull request from the feature/ci-cd-pipel
 
 Once the deployment to Google Cloud Run is successfully completed, you'll want to access your application running in the staging environment. 
 
-#### Merge the Staging Branch into the Main Branch (Continuous Integration and Continuous Deployment) 🌐
+### Merge the Staging Branch into the Main Branch (Continuous Integration and Continuous Deployment) 🌐
 
 we'll take the updates in the staging branch, merge them into the main branch, and trigger the CI/CD pipeline. This process not only ensures your changes are production-ready but also deploys them to the production/live environment. 🚀
 
