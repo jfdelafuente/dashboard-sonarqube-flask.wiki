@@ -97,26 +97,49 @@ Finally, we’ll enable billing so you can unlock the cloud services needed for 
 - Step 7: Adding External Variables to the GitHub Repository 🔧
 - Extra : Enabling the Service Usage API on the Google Cloud Project 🌐
 
-
-
 ### Create the Staging Branch and Merge the Feature Branch into It (Continuous Integration and Continuous Delivery) 🌟
 
 When changes from the feature/ci-cd-pipeline branch are merged into the staging branch, we complete the Continuous Integration (CI) process, and the workflow ci-pipeline.yml will run. This ensures that the changes made in the feature branch are tested and integrated into a shared branch.
 
 Once the pull request (PR) is merged into staging, the Continuous Delivery (CD) pipeline automatically triggers, deploying the application to the staging environment. This simulates how updates are tested in a safe environment before being pushed to production
 
-
 #### Create the staging Branch on the Remote Repository
+
 #### Merge Your Feature Branch into the Staging Branch via a Pull Request (PR)
 
-Step 1: Commit Local Changes on Your Feature Branch
-Step 2: Push Your Feature Branch Changes to the Remote Repository
-Step 3: Create a Pull Request to Merge the Feature Branch into Staging
+- Step 1: Commit Local Changes on Your Feature Branch
+- Step 2: Push Your Feature Branch Changes to the Remote Repository
+- Step 3: Create a Pull Request to Merge the Feature Branch into Staging
 
 >The Continuous Integration (CI) Process
+
 >The CI process begins when a Pull Request is made to the staging branch. It triggers the GitHub Actions workflow defined in the .github/workflows/ci-pipeline.yml file. The workflow runs the necessary steps to set up the environment, install dependencies, and build the Node.js application.
 
 >It then runs automated tests (using npm test) to ensure that the changes do not break any functionality in the codebase. If all these steps are completed successfully, the CI pipeline confirms that the feature branch is stable and ready to be merged into the staging branch for further testing and deployment.
 
+- Step 4: Merge the Pull Request
 
+Once you have successfully merged your pull request from the feature/ci-cd-pipeline branch into the staging branch, the Continuous Delivery (CD) pipeline will be triggered. To view the progress of the CD pipeline, navigate to the Actions tab in your GitHub repository.
 
+>Continuous Delivery (CD) pipeline – what’s going on:
+
+>The Continuous Delivery (CD) Pipeline automates the process of deploying the application to Google Cloud Run (testing environment). This workflow is triggered by a push to the staging branch, which happens after the changes from the feature branch are merged into staging. It can also be manually triggered via workflow_dispatch or upon a new release being published.
+
+#### Accessing the Deployed Application in the Staging Environment on Google Cloud Run 🌐
+
+Once the deployment to Google Cloud Run is successfully completed, you'll want to access your application running in the staging environment. 
+
+#### Merge the Staging Branch into the Main Branch (Continuous Integration and Continuous Deployment) 🌐
+
+we'll take the updates in the staging branch, merge them into the main branch, and trigger the CI/CD pipeline. This process not only ensures your changes are production-ready but also deploys them to the production/live environment. 🚀
+
+- Step 1: Push Local Changes and Open a Pull Request
+- Step 2: Continuous Integration (CI) Pipeline Execution
+- Step 3: Create a New Release
+- Step 4: Navigate to the Actions Page
+
+>Why run the Continuous Deployment pipeline on release instead of on push? 🤔
+
+>In our setup, we decided not to trigger the Continuous Deployment (CD) pipeline every time changes are pushed to the main branch. Instead, we trigger it only when a new release is created. This gives the team more control over when updates are deployed to the production environment.
+
+- Step 5: Access the Live Application
