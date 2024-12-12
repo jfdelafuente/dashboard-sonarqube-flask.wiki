@@ -40,3 +40,61 @@ docker-compose up --build
 ```
 
 Visit `http://localhost:5005` in your browser. The app should be up & running.
+
+
+## ✨ Integración CI/CD con Github Actions
+
+
+### How to Create a GitHub Repository to Host Your Codebase 📂
+
+To keep everything in order, teams use Version Control Systems (VCS) like GitHub, GitLab, or BitBucket. Think of it as a digital workspace where everyone can safely collaborate without stepping on each other’s toes. 🗂️✨
+
+- Step 1: Sign In to GitHub
+- Step 2: Create a New Repository
+- Step 3: Change the Remote Destination and Push to Your New Repository
+
+
+### Cómo configurar los flujos de trabajo de CI/CD ⚙️
+
+Estos flujos de trabajo se ejecutarán en la nube una vez que envíes tus cambios al repositorio remoto. GitHub Actions detectará estos flujos de trabajo y los ejecutará en función de los activadores que definas.
+
+- Paso 1: Preparar el directorio del flujo de trabajo 📂
+- Paso 2: Crea el flujo de trabajo de CI(Continuous Integration) 🚀
+- Paso 3: El flujo de trabajo de CD(Continuous Delivery) and Continuous Deployment
+
+
+### Set Up a Docker Hub Repository for the Project's Image and Generate an Access Token for Publishing the Image 📦
+
+In this section, you’ll learn how to create a Docker Hub repository, which acts like an online storage space for your application’s container image.
+
+Think of a container image as a snapshot of your application, ready to be deployed anywhere. To ensure smooth and secure access, we’ll also generate a special access token, kind of like a revokable password that our CI/CD pipeline can use to upload your app’s image to Docker Hub.
+
+- Step 1: Sign Up for Docker Hub
+- Step 2: Sign In to Docker Hub
+- Step 3: Generate an Access Token (for the CI/CD pipeline)
+- Step 4: Add the Token to GitHub as a Secret
+- Step 5: Creating the Dockerfile for the Project
+
+### Create a Google Cloud Account, Project, and Billing Account
+
+In this section, we’re laying the foundation for deploying our application to Google Cloud. First, we’ll set up a Google Cloud account. Then, we’ll create a new project where all the resources for your app will live.
+
+Finally, we’ll enable billing so you can unlock the cloud services needed for deployment.
+
+- Step 1: Create or Sign in to a Google Cloud Account 🌐
+- Step 2: Create a New Google Cloud Project 🏗️
+- Step 3: Access Your New Project 🛠️
+- Step 4: Link A Billing Account To Your Project 💳
+
+### Create a Google Cloud Service Account to Enable Deployment of the Application to Google Cloud Run via the CD Pipeline 🚀
+
+Step 1: Open the Service Accounts Page
+Step 2: Create a New Service Account
+Step 3: Assign Necessary Roles (Permissions)
+Step 4: Skip Granting Users Access to the Service Account
+Step 5: Generate a Service Account Key 🔑
+Step 6: Add the Service Account Key to GitHub Secrets 🔒
+Step 7: Adding External Variables to the GitHub Repository 🔧
+
+
+
