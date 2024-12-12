@@ -43,5 +43,5 @@ Visit `http://localhost:5005` in your browser. The app should be up & running.
 
 
 ## ✨ Integración CI/CD con Github Actions [[link]](https://github.com/jfdelafuente/dashboard-sonarqube-flask/wiki/CI-CD-con-Github-Actions)
-## 🌐 GitOps-style Continuous Delivery with Cloud Build
+## 🌐 GitOps-style Continuous Delivery with Cloud Build [[link]] (https://github.com/jfdelafuente/dashboard-sonarqube-flask/wiki/GitOps%E2%80%90style-Continuous-Delivery-For-Kubernetes-Engine-With-Cloud-Build)
 
