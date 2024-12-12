@@ -105,7 +105,11 @@ Once the pull request (PR) is merged into staging, the Continuous Delivery (CD) 
 
 #### Create the staging Branch on the Remote Repository
 
+To enable the CI/CD pipeline, we’ll first create a staging branch on the remote GitHub repository. This branch will serve as the test environment where changes are deployed before they reach the production environment.
+
 #### Merge Your Feature Branch into the Staging Branch via a Pull Request (PR)
+
+This process combines both Continuous Integration (CI) and Continuous Delivery (CD). You will commit changes from your feature branch, push them to the remote feature branch, and then open a PR to merge those changes into the staging branch.
 
 - Step 1: Commit Local Changes on Your Feature Branch
 - Step 2: Push Your Feature Branch Changes to the Remote Repository
