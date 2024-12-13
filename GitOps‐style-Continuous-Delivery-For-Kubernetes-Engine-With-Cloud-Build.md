@@ -18,7 +18,7 @@ In the end, you have a system where:
 
 ## ✨ Implementación
 
-- **Step** 1: Preparar el entorno de Google Cloud
+- **Step 1: Preparar el entorno de Google Cloud**
 
 En este documento, usarás los siguientes componentes facturables de Google Cloud:
 
@@ -56,7 +56,7 @@ gcloud container clusters create-auto sonar-cloudbuild \
     --region us-central1
 ```
 
-- **Step** 2: Crear repositorios de GitHub
+- **Step 2: Crear repositorios de GitHub**
 
     Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios en GitHub:
         - Repositorio app: contiene el código fuente de la aplicación.
@@ -70,7 +70,7 @@ gcloud container clusters create-auto sonar-cloudbuild \
     ```
     El código clonado tendrá la aplicación a desplegar.
 
-- **Step** 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry
+- **Step 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry**
     En el repositorio ya tenemos un Dockerfile con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
 
     En Cloud Shell, crea una compilación de Cloud Build basada en la última confirmación con el siguiente comando:
@@ -84,7 +84,7 @@ gcloud container clusters create-auto sonar-cloudbuild \
 
     Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en Artifact Registry.
 
-- **Step** 4:Crear una canalización de CI
+- **Step 4:Crear una canalización de CI**
 
     Ahora configurarás Cloud Build para ejecutar automáticamente test unitarios, compilar la imagen de contenedor y enviarla a Artifact Registry. Enviar una confirmación nueva a GitHub activa automáticamente este flujo de trabajo. El archivo cloudbuild.yaml incluido en el código es la configuración de dicho flujo de trabajo(pipeline).
 
