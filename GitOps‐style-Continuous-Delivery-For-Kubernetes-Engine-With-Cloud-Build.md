@@ -1,3 +1,5 @@
+# GitOps‐style Continuous Delivery For Kubernetes Engine With Cloud Build
+
 ## ✨ Introducción
 
 This repository contains the code used in the [GitOps-style Continuous Delivery with Cloud Build](https://cloud.google.com/kubernetes-engine/docs/tutorials/gitops-cloud-build) tutorial.
@@ -31,28 +33,33 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
 
 1. Si el comando gcloud config get-value project no muestra el ID del proyecto que acabas de seleccionar, configura Cloud Shell para que use tu proyecto.
 
-```bash
-gcloud config set project [PROJECT_ID]
-```
+    ```bash
+    gcloud config set project [PROJECT_ID]
+    ```
+
 2. En Cloud Shell, habilita las API requeridas.
-```bash
-gcloud services enable container.googleapis.com \
-    cloudbuild.googleapis.com \
-    sourcerepo.googleapis.com \
-    artifactregistry.googleapis.com
-```
+
+    ```bash
+    gcloud services enable container.googleapis.com \
+        cloudbuild.googleapis.com \
+        sourcerepo.googleapis.com \
+        artifactregistry.googleapis.com
+    ```
+
 3. Crea un repositorio de Docker de Artifact Registry llamado my-repository en la región us-central1 para almacenar tus imágenes de contenedor.
-```bash
-   gcloud artifacts repositories create my-repository \
-  --repository-format=docker \
-  --location=us-central1
-```
+
+    ```bash
+    gcloud artifacts repositories create my-repository \
+    --repository-format=docker \
+    --location=us-central1
+    ```
 
 4. En Cloud Shell, crea un clúster de GKE que usarás para implementar la aplicación de ejemplo de este instructivo.
 
     Crea un clúster estándar de un nodo llamado sonar-cloudbuild:
+
     ```bash
-       gcloud container clusters create-auto sonar-cloudbuild \
+    gcloud container clusters create-auto sonar-cloudbuild \
         --region us-central1
     ```
 
@@ -60,15 +67,17 @@ gcloud services enable container.googleapis.com \
 
     Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios en GitHub:
 
-        - Repositorio _dashboard-sonarqube-flask-app_: contiene el código fuente de la aplicación.
-        - Repositorio _dashboard-sonarqube-flask-env_: Contiene los manifiestos para la implementación de Kubernetes.
+  - Repositorio dashboard-sonarqube-flask-app: contiene el código fuente de la aplicación.
+  - Repositorio dashboard-sonarqube-flask-env: Contiene los manifiestos para la implementación de Kubernetes.
 
     Clona el código de ejemplo desde GitHub.
+
     ```bash
     cd ~
     git clone https://github.com/jfdelafuente/dashboard-sonarqube-flask.git
     cd ~/dashboard-sonarqube-flask/
     ```
+
     El código clonado tendrá la aplicación a desplegar.
 
 - **Step 3: Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry**
@@ -82,6 +91,7 @@ gcloud services enable container.googleapis.com \
     COMMIT_ID="$(git rev-parse --short=7 HEAD)"
     gcloud builds submit --tag="${REGION}-docker.pkg.dev/${PROJECT_ID}/my-repository/sonar-flask-cloudbuild:${COMMIT_ID}" .
     ```
+
     Cloud Build transmite los registros que generó la creación de la imagen de contenedor a tu terminal cuando ejecutas este comando.
 
     Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en **Artifact Registry**.
@@ -98,17 +108,35 @@ gcloud services enable container.googleapis.com \
         cd ~/dashboard-sonarqube-flask/
         git push google master
         ```
+
     4. Abre la consola de Cloud Build. Aparecerán las compilaciones ejecutadas y las que finalizaron recientemente.
 
-- **Step** 5: Crear una canalización de CD
+- **Step 5: Crear una canalización de CD**
+  
+    Cloud Build se usa para realizar el flujo de trabajo de la entrega continua. El flujo de trabajo se ejecuta cada vez que se envía una confirmación a la rama candidate del repositorio dashboard-sonarqube-flask-env. La canalización aplica la versión nueva del manifiesto al clúster de Kubernetes y, si lo hace correctamente, copia el manifiesto en la rama production. Este proceso tiene las siguientes propiedades:
 
-Cloud Build se usa para realizar el flujo de trabajo de la entrega continua. El flujo de trabajo se ejecuta cada vez que se envía una confirmación a la rama candidate del repositorio dashboard-sonarqube-flask-env. La canalización aplica la versión nueva del manifiesto al clúster de Kubernetes y, si lo hace correctamente, copia el manifiesto en la rama production. Este proceso tiene las siguientes propiedades:
+  - La rama _candidate_ es un historial de los intentos de implementación.
+  - La rama _production_ es un historial de las implementaciones correctas.
+  - En Cloud Build, tienes una vista de las implementaciones fallidas y correctas.
+  - Puedes revertir cualquier implementación anterior si vuelves a ejecutar la compilación correspondiente en Cloud Build. Una reversión también actualiza la rama production para reflejar verdaderamente el historial de implementaciones.
 
-    - La rama _candidate_ es un historial de los intentos de implementación.
-    - La rama _production_ es un historial de las implementaciones correctas.
-    - En Cloud Build, tienes una vista de las implementaciones fallidas y correctas.
-    - Puedes revertir cualquier implementación anterior si vuelves a ejecutar la compilación correspondiente en Cloud Build. Una reversión también actualiza la rama production para reflejar verdaderamente el historial de implementaciones.
+    Modificarás el flujo de CI(integración continua) para actualizar la rama candidate del repositorio dashboard-sonarqube-flask-env, lo que activa la canalización de entrega continua.
 
-Modificarás la canalización de integración continua para actualizar la rama candidate del repositorio hello-cloudbuild-env, lo que activa la canalización de entrega continua.
+1. Otorga acceso de GKE a Cloud Build
 
-- **Step** 6: Probar la canalización de CI/CD
+    Para implementar la aplicación en el clúster de Kubernetes, Cloud Build necesita la función de administración de identidades y accesos de desarrollador de Kubernetes Engine.
+
+    ```bash
+    PROJECT_NUMBER="$(gcloud projects describe ${PROJECT_ID} --format='get(projectNumber)')"
+    gcloud projects add-iam-policy-binding ${PROJECT_NUMBER} \
+        --member=serviceAccount:${PROJECT_NUMBER}@cloudbuild.gserviceaccount.com \
+        --role=roles/container.developer
+    ```
+
+2. Inicializa el repositorio hello-cloudbuild-env
+
+3. Crea un activador para el flujo de trabajo de CD(entrega continua)
+
+4. Modifica el flujo de trabajo de la integración continua(CI) para activar el flujo de entrega continua(CD)
+
+- **Step 6: Probar la canalización de CI/CD**
