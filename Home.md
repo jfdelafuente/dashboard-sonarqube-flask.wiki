@@ -41,6 +41,7 @@ docker-compose up --build
 
 Visit `http://localhost:5005` in your browser. The app should be up & running.
 
+***
 
 ## ✨ Distintos modos de Integración
 
