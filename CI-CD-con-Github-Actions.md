@@ -14,9 +14,9 @@ To keep everything in order, teams use Version Control Systems (VCS) like GitHub
 
 Estos flujos de trabajo se ejecutarán en la nube una vez que envíes tus cambios al repositorio remoto. GitHub Actions detectará estos flujos de trabajo y los ejecutará en función de los activadores que definas.
 
-- Paso 1: Preparar el directorio del flujo de trabajo 📂
-- Paso 2: Crea el flujo de trabajo de CI(Continuous Integration) 🚀
-- Paso 3: El flujo de trabajo de CD(Continuous Delivery) and Continuous Deployment
+> - **Paso 1**: Preparar el directorio del flujo de trabajo 📂
+> - **Paso 2**: Crea el flujo de trabajo de CI(Continuous Integration) 🚀
+> - **Paso 3**: El flujo de trabajo de CD(Continuous Delivery) and Continuous Deployment
 
 
 ### Set Up a Docker Hub Repository for the Project's Image and Generate an Access Token for Publishing the Image 📦
