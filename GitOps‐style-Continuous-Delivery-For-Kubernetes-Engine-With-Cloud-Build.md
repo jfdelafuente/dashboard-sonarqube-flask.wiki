@@ -43,7 +43,7 @@ gcloud services enable container.googleapis.com \
 ```
 3. Crea un repositorio de Docker de Artifact Registry llamado my-repository en la región us-central1 para almacenar tus imágenes de contenedor.
 ```bash
-gcloud artifacts repositories create my-repository \
+   gcloud artifacts repositories create my-repository \
   --repository-format=docker \
   --location=us-central1
 ```
@@ -52,13 +52,14 @@ gcloud artifacts repositories create my-repository \
 
     Crea un clúster estándar de un nodo llamado sonar-cloudbuild:
     ```bash
-    gcloud container clusters create-auto sonar-cloudbuild \
+       gcloud container clusters create-auto sonar-cloudbuild \
         --region us-central1
     ```
 
 - **Step 2: Crear repositorios de GitHub**
 
     Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios en GitHub:
+
         - Repositorio _dashboard-sonarqube-flask-app_: contiene el código fuente de la aplicación.
         - Repositorio _dashboard-sonarqube-flask-env_: Contiene los manifiestos para la implementación de Kubernetes.
 
