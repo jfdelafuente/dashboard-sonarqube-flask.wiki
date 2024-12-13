@@ -50,11 +50,11 @@ gcloud artifacts repositories create my-repository \
 
 4. En Cloud Shell, crea un clúster de GKE que usarás para implementar la aplicación de ejemplo de este instructivo.
 
-Crea un clúster estándar de un nodo llamado sonar-cloudbuild:
-```bash
-gcloud container clusters create-auto sonar-cloudbuild \
-    --region us-central1
-```
+    Crea un clúster estándar de un nodo llamado sonar-cloudbuild:
+    ```bash
+    gcloud container clusters create-auto sonar-cloudbuild \
+        --region us-central1
+    ```
 
 - **Step 2: Crear repositorios de GitHub**
 
