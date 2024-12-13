@@ -42,8 +42,6 @@ gcloud services enable container.googleapis.com \
     artifactregistry.googleapis.com
 ```
 3. Crea un repositorio de Docker de Artifact Registry llamado my-repository en la región us-central1 para almacenar tus imágenes de contenedor.
-
-
 ```bash
 gcloud artifacts repositories create my-repository \
   --repository-format=docker \
@@ -60,23 +58,31 @@ gcloud container clusters create-auto sonar-cloudbuild \
 
 - **Step** 2: Crear repositorios de GitHub
 
-Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios:
-    - Repositorio app: contiene el código fuente de la aplicación.
-    - Repositorio env: Contiene los manifiestos para la implementación de Kubernetes.
+    Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios en GitHub:
+        - Repositorio app: contiene el código fuente de la aplicación.
+        - Repositorio env: Contiene los manifiestos para la implementación de Kubernetes.
+
+    Clona el código de ejemplo desde GitHub.
+    ```bash
+    cd ~
+    git clone https://github.com/jfdelafuente/dashboard-sonarqube-flask.git
+    cd ~/dashboard-sonarqube-flask/
+    ```
+    El código clonado tendrá la aplicación a desplegar.
 
 - **Step** 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry
-En el repositorio ya tenemos un Dockerfile con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
+    En el repositorio ya tenemos un Dockerfile con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
 
-En Cloud Shell, crea una compilación de Cloud Build basada en la última confirmación con el siguiente comando:
+    En Cloud Shell, crea una compilación de Cloud Build basada en la última confirmación con el siguiente comando:
 
-```bash
-cd ~/kubernetes-engine-samples/management/gitops-style-delivery/
-COMMIT_ID="$(git rev-parse --short=7 HEAD)"
-gcloud builds submit --tag="us-central1-docker.pkg.dev/${PROJECT_ID}/my-repository/hello-cloudbuild:${COMMIT_ID}" .
-Cloud Build transmite los registros que generó la creación de la imagen de contenedor a tu terminal cuando ejecutas este comando.
-```
+    ```bash
+    cd ~/dashboard-sonarqube-flask/
+    COMMIT_ID="$(git rev-parse --short=7 HEAD)"
+    gcloud builds submit --tag="us-central1-docker.pkg.dev/${PROJECT_ID}/my-repository/hello-cloudbuild:${COMMIT_ID}" .
+    ```
+    Cloud Build transmite los registros que generó la creación de la imagen de contenedor a tu terminal cuando ejecutas este comando.
 
-Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en Artifact Registry.
+    Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en Artifact Registry.
 
 - **Step** 4:Crear una canalización de CI
 - **Step** 5:Crear una canalización de CD
