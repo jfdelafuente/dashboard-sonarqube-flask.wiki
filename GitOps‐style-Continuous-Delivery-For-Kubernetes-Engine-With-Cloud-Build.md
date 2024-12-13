@@ -78,12 +78,15 @@ gcloud container clusters create-auto sonar-cloudbuild \
     ```bash
     cd ~/dashboard-sonarqube-flask/
     COMMIT_ID="$(git rev-parse --short=7 HEAD)"
-    gcloud builds submit --tag="us-central1-docker.pkg.dev/${PROJECT_ID}/my-repository/hello-cloudbuild:${COMMIT_ID}" .
+    gcloud builds submit --tag="us-central1-docker.pkg.dev/${PROJECT_ID}/my-repository/sonar-flask-cloudbuild:${COMMIT_ID}" .
     ```
     Cloud Build transmite los registros que generó la creación de la imagen de contenedor a tu terminal cuando ejecutas este comando.
 
     Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en Artifact Registry.
 
 - **Step** 4:Crear una canalización de CI
+
+    Ahora configurarás Cloud Build para ejecutar automáticamente test unitarios, compilar la imagen de contenedor y enviarla a Artifact Registry. Enviar una confirmación nueva a GitHub activa automáticamente este flujo de trabajo. El archivo cloudbuild.yaml incluido en el código es la configuración de dicho flujo de trabajo(pipeline).
+
 - **Step** 5:Crear una canalización de CD
 - **Step** 6:Probar la canalización de CI/CD
