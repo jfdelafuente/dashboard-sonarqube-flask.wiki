@@ -92,6 +92,7 @@ gcloud artifacts repositories create my-repository \
         1. Abre la página Activadores de Cloud Build.
         2. Haz clic en Crear activador.
         3. En Cloud Shell, envía el código de la aplicación a Cloud Source Repositories para activar la canalización de IC en Cloud Build.
+
         ```bash
         cd ~/dashboard-sonarqube-flask/
         git push google master
