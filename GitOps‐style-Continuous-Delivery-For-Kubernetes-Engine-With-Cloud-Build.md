@@ -22,10 +22,47 @@ In the end, you have a system where:
 
 En este documento, usarás los siguientes componentes facturables de Google Cloud:
 
-[GKE](https://cloud.google.com/kubernetes-engine/pricing?hl=es-419)
-[Cloud Source Repositories](https://cloud.google.com/source-repositories/pricing?hl=es-419)
-[Artifact Registry](https://cloud.google.com/artifact-registry/pricing?hl=es-419)
-[Cloud Build](https://cloud.google.com/build/pricing?hl=es-419)
+- [GKE](https://cloud.google.com/kubernetes-engine/pricing?hl=es-419)
+- [Cloud Source Repositories](https://cloud.google.com/source-repositories/pricing?hl=es-419)
+- [Artifact Registry](https://cloud.google.com/artifact-registry/pricing?hl=es-419)
+- [Cloud Build](https://cloud.google.com/build/pricing?hl=es-419)
+
+Esta fase se puede hacer a traves de la Cloud Shell (entorno de shell interactivo para Google Cloud que te permite administrar proyectos y recursos desde el navegador web)
+
+Si el comando gcloud config get-value project no muestra el ID del proyecto que acabas de seleccionar, configura Cloud Shell para que use tu proyecto.
+
+```bash
+
+gcloud config set project [PROJECT_ID]
+En Cloud Shell, habilita las API requeridas.
+```
+
+```bash
+gcloud services enable container.googleapis.com \
+    cloudbuild.googleapis.com \
+    sourcerepo.googleapis.com \
+    artifactregistry.googleapis.com
+```
+Crea un repositorio de Docker de Artifact Registry llamado my-repository en la región us-central1 para almacenar tus imágenes de contenedor.
+
+
+```bash
+gcloud artifacts repositories create my-repository \
+  --repository-format=docker \
+  --location=us-central1
+```
+
+En Cloud Shell, crea un clúster de GKE que usarás para implementar la aplicación de ejemplo de este instructivo.
+
+[Autopilot](https://cloud.google.com/kubernetes-engine/docs/tutorials/gitops-cloud-build?hl=es-419#autopilot)
+[Estándar](https://cloud.google.com/kubernetes-engine/docs/tutorials/gitops-cloud-build?hl=es-419#est%C3%A1ndar)
+Crea un clúster de Autopilot con el nombrehello-cloudbuild:
+
+
+```bash
+gcloud container clusters create-auto hello-cloudbuild \
+    --region us-central1
+```
 
 - **Step** 2: Crear repositorios de GitHub
 - **Step** 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry
