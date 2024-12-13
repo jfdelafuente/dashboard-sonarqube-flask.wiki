@@ -72,10 +72,11 @@ This process combines both Continuous Integration (CI) and Continuous Delivery (
 - **Step 3**: Create a Pull Request to Merge the Feature Branch into Staging
 
 >The Continuous Integration (CI) Process
-
+~~~
 >The CI process begins when a Pull Request is made to the staging branch. It triggers the GitHub Actions workflow defined in the .github/workflows/ci-pipeline.yml file. The workflow runs the necessary steps to set up the environment, install dependencies, and build the Node.js application.
 
 >It then runs automated tests (using npm test) to ensure that the changes do not break any functionality in the codebase. If all these steps are completed successfully, the CI pipeline confirms that the feature branch is stable and ready to be merged into the staging branch for further testing and deployment.
+~~~
 
 - **Step 4**: Merge the Pull Request
 
