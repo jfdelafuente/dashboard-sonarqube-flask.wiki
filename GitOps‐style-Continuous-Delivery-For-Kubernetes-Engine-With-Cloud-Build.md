@@ -8,7 +8,7 @@ This tutorial uses two Git repositories: one for the application —the app repo
 
 In the end, you have a system where:
 
-The candidate branch is a history of the deployment attempts.
-The production branch is a history of the successful deployments.
-You have a view of successful and failed deployments in Cloud Build.
-You can rollback to any previous deployment by re-executing the corresponding job in Cloud Build. A rollback also updates the production branch to truthfully reflect the history of deployments.
+- The candidate branch is a history of the deployment attempts.
+- The production branch is a history of the successful deployments.
+- You have a view of successful and failed deployments in Cloud Build.
+- You can rollback to any previous deployment by re-executing the corresponding job in Cloud Build. A rollback also updates the production branch to - truthfully reflect the history of deployments.
