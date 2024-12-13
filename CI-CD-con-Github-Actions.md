@@ -5,9 +5,9 @@
 
 To keep everything in order, teams use Version Control Systems (VCS) like GitHub, GitLab, or BitBucket. Think of it as a digital workspace where everyone can safely collaborate without stepping on each other’s toes. 🗂️✨
 
-> - Step 1: Sign In to GitHub
-> - Step 2: Create a New Repository
-> - Step 3: Change the Remote Destination and Push to Your New Repository
+> - **Step 1**: Sign In to GitHub
+> - **Step 2**: Create a New Repository
+> - **Step 3**: Change the Remote Destination and Push to Your New Repository
 
 
 ### Cómo configurar los flujos de trabajo de CI/CD ⚙️
@@ -25,11 +25,11 @@ In this section, you’ll learn how to create a Docker Hub repository, which act
 
 Think of a container image as a snapshot of your application, ready to be deployed anywhere. To ensure smooth and secure access, we’ll also generate a special access token, kind of like a revokable password that our CI/CD pipeline can use to upload your app’s image to Docker Hub.
 
-- Step 1: Sign Up for Docker Hub
-- Step 2: Sign In to Docker Hub
-- Step 3: Generate an Access Token (for the CI/CD pipeline)
-- Step 4: Add the Token to GitHub as a Secret
-- Step 5: Creating the Dockerfile for the Project
+> - **Step 1**: Sign Up for Docker Hub
+> - **Step 2**: Sign In to Docker Hub
+> - **Step 3**: Generate an Access Token (for the CI/CD pipeline)
+> - **Step 4**: Add the Token to GitHub as a Secret
+> - **Step 5**: Creating the Dockerfile for the Project
 
 ### Create a Google Cloud Account, Project, and Billing Account
 
@@ -37,10 +37,10 @@ In this section, we’re laying the foundation for deploying our application to 
 
 Finally, we’ll enable billing so you can unlock the cloud services needed for deployment.
 
-- Step 1: Create or Sign in to a Google Cloud Account 🌐
-- Step 2: Create a New Google Cloud 🏗️
-- Step 3: Access Your New Project 🛠️
-- Step 4: Link A Billing Account To Your Project 💳
+- **Step 1**: Create or Sign in to a Google Cloud Account 🌐
+- **Step 2**: Create a New Google Cloud 🏗️
+- **Step 3**: Access Your New Project 🛠️
+- **Step 4**: Link A Billing Account To Your Project 💳
 
 ### Create a Google Cloud Service Account to Enable Deployment of the Application to Google Cloud Run via the CD Pipeline 🚀
 
