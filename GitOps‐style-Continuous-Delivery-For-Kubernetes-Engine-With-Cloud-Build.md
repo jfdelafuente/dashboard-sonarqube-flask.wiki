@@ -71,7 +71,8 @@ gcloud container clusters create-auto sonar-cloudbuild \
     El código clonado tendrá la aplicación a desplegar.
 
 - **Step 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry**
-    En el repositorio ya tenemos un Dockerfile con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
+
+    En el repositorio clonado ya tenemos un Dockerfile con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
 
     En Cloud Shell, crea una compilación de Cloud Build basada en la última confirmación con el siguiente comando:
 
