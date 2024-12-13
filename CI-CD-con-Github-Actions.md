@@ -5,9 +5,9 @@
 
 To keep everything in order, teams use Version Control Systems (VCS) like GitHub, GitLab, or BitBucket. Think of it as a digital workspace where everyone can safely collaborate without stepping on each other’s toes. 🗂️✨
 
-- Step 1: Sign In to GitHub
-- Step 2: Create a New Repository
-- Step 3: Change the Remote Destination and Push to Your New Repository
+> - Step 1: Sign In to GitHub
+> - Step 2: Create a New Repository
+> - Step 3: Change the Remote Destination and Push to Your New Repository
 
 
 ### Cómo configurar los flujos de trabajo de CI/CD ⚙️
