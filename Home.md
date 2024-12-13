@@ -53,3 +53,4 @@ Una parte clave de GitOps es la idea de “entornos como código”, que describ
 
 En este ejemplo, crearás una flujo de trabajo CI/CD que compila una imagen de contenedor desde el código confirmado, la almacena en [Artifact Registry](https://cloud.google.com/artifact-registry?hl=es-419), actualiza un manifiesto de Kubernetes en un repositorio de Git y, luego, implementa la aplicación en Google Kubernetes Engine (GKE) con ese manifiesto de forma automática.
 
+![gitops-tutorial-pipeline-architecture](https://github.com/user-attachments/assets/5946ff4a-bd17-44a5-a2a0-b2a41cf695b4)
