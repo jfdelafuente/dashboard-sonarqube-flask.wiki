@@ -70,7 +70,7 @@ gcloud artifacts repositories create my-repository \
     ```
     El código clonado tendrá la aplicación a desplegar.
 
-- **Step 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry**
+- **Step 3: Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry**
 
     En el repositorio clonado ya tenemos un **Dockerfile** con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
 
@@ -85,7 +85,7 @@ gcloud artifacts repositories create my-repository \
 
     Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en **Artifact Registry**.
 
-- **Step 4:Crear una canalización de CI**
+- **Step 4: Crear una canalización de CI**
 
     Ahora configurarás Cloud Build para ejecutar automáticamente test unitarios, compilar la imagen de contenedor y enviarla a Artifact Registry. Enviar una confirmación nueva a GitHub activa automáticamente este flujo de trabajo. El archivo **cloudbuild.yaml** incluido en el código es la configuración de dicho flujo de trabajo(pipeline).
 
@@ -99,6 +99,14 @@ gcloud artifacts repositories create my-repository \
         ```
     4. Abre la consola de Cloud Build. Aparecerán las compilaciones ejecutadas y las que finalizaron recientemente.
 
+- **Step** 5: Crear una canalización de CD
 
-- **Step** 5:Crear una canalización de CD
-- **Step** 6:Probar la canalización de CI/CD
+Cloud Build también se usa para la canalización de entrega continua. La canalización se ejecuta cada vez que se envía una confirmación a la rama candidate del repositorio hello-cloudbuild-env. La canalización aplica la versión nueva del manifiesto al clúster de Kubernetes y, si lo hace correctamente, copia el manifiesto en la rama production. Este proceso tiene las siguientes propiedades:
+
+La rama candidate es un historial de los intentos de implementación.
+La rama production es un historial de las implementaciones correctas.
+En Cloud Build, tienes una vista de las implementaciones fallidas y correctas.
+Puedes revertir cualquier implementación anterior si vuelves a ejecutar la compilación correspondiente en Cloud Build. Una reversión también actualiza la rama production para reflejar verdaderamente el historial de implementaciones.
+Modificarás la canalización de integración continua para actualizar la rama candidate del repositorio hello-cloudbuild-env, lo que activa la canalización de entrega continua.
+
+- **Step** 6: Probar la canalización de CI/CD
