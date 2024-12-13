@@ -27,23 +27,21 @@ En este documento, usarás los siguientes componentes facturables de Google Clou
 - [Artifact Registry](https://cloud.google.com/artifact-registry/pricing?hl=es-419)
 - [Cloud Build](https://cloud.google.com/build/pricing?hl=es-419)
 
-Esta fase se puede hacer a traves de la Cloud Shell (entorno de shell interactivo para Google Cloud que te permite administrar proyectos y recursos desde el navegador web)
+Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interactivo para Google Cloud que te permite administrar proyectos y recursos desde el navegador web)
 
-Si el comando gcloud config get-value project no muestra el ID del proyecto que acabas de seleccionar, configura Cloud Shell para que use tu proyecto.
+1. Si el comando gcloud config get-value project no muestra el ID del proyecto que acabas de seleccionar, configura Cloud Shell para que use tu proyecto.
 
 ```bash
-
 gcloud config set project [PROJECT_ID]
-En Cloud Shell, habilita las API requeridas.
 ```
-
+2. En Cloud Shell, habilita las API requeridas.
 ```bash
 gcloud services enable container.googleapis.com \
     cloudbuild.googleapis.com \
     sourcerepo.googleapis.com \
     artifactregistry.googleapis.com
 ```
-Crea un repositorio de Docker de Artifact Registry llamado my-repository en la región us-central1 para almacenar tus imágenes de contenedor.
+3. Crea un repositorio de Docker de Artifact Registry llamado my-repository en la región us-central1 para almacenar tus imágenes de contenedor.
 
 
 ```bash
@@ -52,15 +50,11 @@ gcloud artifacts repositories create my-repository \
   --location=us-central1
 ```
 
-En Cloud Shell, crea un clúster de GKE que usarás para implementar la aplicación de ejemplo de este instructivo.
+4. En Cloud Shell, crea un clúster de GKE que usarás para implementar la aplicación de ejemplo de este instructivo.
 
-[Autopilot](https://cloud.google.com/kubernetes-engine/docs/tutorials/gitops-cloud-build?hl=es-419#autopilot)
-[Estándar](https://cloud.google.com/kubernetes-engine/docs/tutorials/gitops-cloud-build?hl=es-419#est%C3%A1ndar)
-Crea un clúster de Autopilot con el nombrehello-cloudbuild:
-
-
+Crea un clúster estándar de un nodo llamado sonar-cloudbuild:
 ```bash
-gcloud container clusters create-auto hello-cloudbuild \
+gcloud container clusters create-auto sonar-cloudbuild \
     --region us-central1
 ```
 
