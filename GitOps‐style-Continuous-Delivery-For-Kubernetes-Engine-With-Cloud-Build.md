@@ -72,7 +72,7 @@ gcloud artifacts repositories create my-repository \
 
 - **Step 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry**
 
-    En el repositorio clonado ya tenemos un Dockerfile con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
+    En el repositorio clonado ya tenemos un **Dockerfile** con el que crearemos una imagen de contenedor con Cloud Build y guardarla en Artifact Registry.
 
     En Cloud Shell, crea una compilación de Cloud Build basada en la última confirmación con el siguiente comando:
 
@@ -83,11 +83,20 @@ gcloud artifacts repositories create my-repository \
     ```
     Cloud Build transmite los registros que generó la creación de la imagen de contenedor a tu terminal cuando ejecutas este comando.
 
-    Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en Artifact Registry.
+    Cuando se complete la compilación, verifica que la imagen de contenedor nueva esté disponible en **Artifact Registry**.
 
 - **Step 4:Crear una canalización de CI**
 
-    Ahora configurarás Cloud Build para ejecutar automáticamente test unitarios, compilar la imagen de contenedor y enviarla a Artifact Registry. Enviar una confirmación nueva a GitHub activa automáticamente este flujo de trabajo. El archivo cloudbuild.yaml incluido en el código es la configuración de dicho flujo de trabajo(pipeline).
+    Ahora configurarás Cloud Build para ejecutar automáticamente test unitarios, compilar la imagen de contenedor y enviarla a Artifact Registry. Enviar una confirmación nueva a GitHub activa automáticamente este flujo de trabajo. El archivo **cloudbuild.yaml** incluido en el código es la configuración de dicho flujo de trabajo(pipeline).
+        1. Abre la página Activadores de Cloud Build.
+        2. Haz clic en Crear activador.
+        3. En Cloud Shell, envía el código de la aplicación a Cloud Source Repositories para activar la canalización de IC en Cloud Build.
+        ```bash
+        cd ~/dashboard-sonarqube-flask/
+        git push google master
+        ```
+        4. Abre la consola de Cloud Build. Aparecerán las compilaciones ejecutadas y las que finalizaron recientemente.
+
 
 - **Step** 5:Crear una canalización de CD
 - **Step** 6:Probar la canalización de CI/CD
