@@ -17,8 +17,18 @@ In the end, you have a system where:
 - You can rollback to any previous deployment by re-executing the corresponding job in Cloud Build. A rollback also updates the production branch to - truthfully reflect the history of deployments.
 
 ## ✨ Implementación
-- **Step** 1: Crear repositorios de Git en Cloud Source Repositories
-- **Step** 2:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry
-- **Step** 3:Crear una canalización de CI
-- **Step** 4:Crear una canalización de CD
-- **Step** 5:Probar la canalización de CI/CD
+
+- **Step** 1: Preparar el entorno de Google Cloud
+
+En este documento, usarás los siguientes componentes facturables de Google Cloud:
+
+[GKE](https://cloud.google.com/kubernetes-engine/pricing?hl=es-419)
+[Cloud Source Repositories](https://cloud.google.com/source-repositories/pricing?hl=es-419)
+[Artifact Registry](https://cloud.google.com/artifact-registry/pricing?hl=es-419)
+[Cloud Build](https://cloud.google.com/build/pricing?hl=es-419)
+
+- **Step** 2: Crear repositorios de GitHub
+- **Step** 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry
+- **Step** 4:Crear una canalización de CI
+- **Step** 5:Crear una canalización de CD
+- **Step** 6:Probar la canalización de CI/CD
