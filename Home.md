@@ -1,6 +1,4 @@
-Welcome to the dashboard-sonarqube-flask wiki!
-
-Vamos a detallar las distintas formas de desplegar la aplicacion dashboard-sonarquebe-flask
+Welcome to the dashboard-sonarqube-flask wiki! Vamos a detallar las distintas formas de desplegar la aplicación dashboard-sonarquebe-flask
 
 ## ✨ Start the app in Docker
 
