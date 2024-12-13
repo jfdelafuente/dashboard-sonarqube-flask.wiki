@@ -5,18 +5,18 @@
 
 To keep everything in order, teams use Version Control Systems (VCS) like GitHub, GitLab, or BitBucket. Think of it as a digital workspace where everyone can safely collaborate without stepping on each other’s toes. 🗂️✨
 
-> - **Step 1**: Sign In to GitHub
-> - **Step 2**: Create a New Repository
-> - **Step 3**: Change the Remote Destination and Push to Your New Repository
+- **Step 1**: Sign In to GitHub
+- **Step 2**: Create a New Repository
+- **Step 3**: Change the Remote Destination and Push to Your New Repository
 
 
 ### Cómo configurar los flujos de trabajo de CI/CD ⚙️
 
 Estos flujos de trabajo se ejecutarán en la nube una vez que envíes tus cambios al repositorio remoto. GitHub Actions detectará estos flujos de trabajo y los ejecutará en función de los activadores que definas.
 
-> - **Paso 1**: Preparar el directorio del flujo de trabajo 📂
-> - **Paso 2**: Crea el flujo de trabajo de CI(Continuous Integration) 🚀
-> - **Paso 3**: El flujo de trabajo de CD(Continuous Delivery) and Continuous Deployment
+- **Paso 1**: Preparar el directorio del flujo de trabajo 📂
+- **Paso 2**: Crea el flujo de trabajo de CI(Continuous Integration) 🚀
+- **Paso 3**: El flujo de trabajo de CD(Continuous Delivery) and Continuous Deployment
 
 
 ### Set Up a Docker Hub Repository for the Project's Image and Generate an Access Token for Publishing the Image 📦
@@ -25,11 +25,11 @@ In this section, you’ll learn how to create a Docker Hub repository, which act
 
 Think of a container image as a snapshot of your application, ready to be deployed anywhere. To ensure smooth and secure access, we’ll also generate a special access token, kind of like a revokable password that our CI/CD pipeline can use to upload your app’s image to Docker Hub.
 
-> - **Step 1**: Sign Up for Docker Hub
-> - **Step 2**: Sign In to Docker Hub
-> - **Step 3**: Generate an Access Token (for the CI/CD pipeline)
-> - **Step 4**: Add the Token to GitHub as a Secret
-> - **Step 5**: Creating the Dockerfile for the Project
+- **Step 1**: Sign Up for Docker Hub
+- **Step 2**: Sign In to Docker Hub
+- **Step 3**: Generate an Access Token (for the CI/CD pipeline)
+- **Step 4**: Add the Token to GitHub as a Secret
+- **Step 5**: Creating the Dockerfile for the Project
 
 ### Create a Google Cloud Account, Project, and Billing Account
 
@@ -44,14 +44,14 @@ Finally, we’ll enable billing so you can unlock the cloud services needed for 
 
 ### Create a Google Cloud Service Account to Enable Deployment of the Application to Google Cloud Run via the CD Pipeline 🚀
 
-- Step 1: Open the Service Accounts Page
-- Step 2: Create a New Service Account
-- Step 3: Assign Necessary Roles (Permissions)
-- Step 4: Skip Granting Users Access to the Service Account
-- Step 5: Generate a Service Account Key 🔑
-- Step 6: Add the Service Account Key to GitHub Secrets 🔒
-- Step 7: Adding External Variables to the GitHub Repository 🔧
-- Extra : Enabling the Service Usage API on the Google Cloud Project 🌐
+- **Step 1**: Open the Service Accounts Page
+- **Step 2**: Create a New Service Account
+- **Step 3**: Assign Necessary Roles (Permissions)
+- **Step 4**: Skip Granting Users Access to the Service Account
+- **Step 5**: Generate a Service Account Key 🔑
+- **Step 6**: Add the Service Account Key to GitHub Secrets 🔒
+- **Step 7**: Adding External Variables to the GitHub Repository 🔧
+- **Extra** : Enabling the Service Usage API on the Google Cloud Project 🌐
 
 ### Create the Staging Branch and Merge the Feature Branch into It (Continuous Integration and Continuous Delivery) 🌟
 
@@ -67,9 +67,9 @@ To enable the CI/CD pipeline, we’ll first create a staging branch on the remot
 
 This process combines both Continuous Integration (CI) and Continuous Delivery (CD). You will commit changes from your feature branch, push them to the remote feature branch, and then open a PR to merge those changes into the staging branch.
 
-- Step 1: Commit Local Changes on Your Feature Branch
-- Step 2: Push Your Feature Branch Changes to the Remote Repository
-- Step 3: Create a Pull Request to Merge the Feature Branch into Staging
+- **Step 1**: Commit Local Changes on Your Feature Branch
+- **Step 2**: Push Your Feature Branch Changes to the Remote Repository
+- **Step 3**: Create a Pull Request to Merge the Feature Branch into Staging
 
 >The Continuous Integration (CI) Process
 
@@ -77,7 +77,7 @@ This process combines both Continuous Integration (CI) and Continuous Delivery (
 
 >It then runs automated tests (using npm test) to ensure that the changes do not break any functionality in the codebase. If all these steps are completed successfully, the CI pipeline confirms that the feature branch is stable and ready to be merged into the staging branch for further testing and deployment.
 
-- Step 4: Merge the Pull Request
+- **Step 4**: Merge the Pull Request
 
 Once you have successfully merged your pull request from the feature/ci-cd-pipeline branch into the staging branch, the Continuous Delivery (CD) pipeline will be triggered. To view the progress of the CD pipeline, navigate to the Actions tab in your GitHub repository.
 
@@ -93,13 +93,13 @@ Once the deployment to Google Cloud Run is successfully completed, you'll want t
 
 we'll take the updates in the staging branch, merge them into the main branch, and trigger the CI/CD pipeline. This process not only ensures your changes are production-ready but also deploys them to the production/live environment. 🚀
 
-- Step 1: Push Local Changes and Open a Pull Request
-- Step 2: Continuous Integration (CI) Pipeline Execution
-- Step 3: Create a New Release
-- Step 4: Navigate to the Actions Page
+- **Step 1**: Push Local Changes and Open a Pull Request
+- **Step 2**: Continuous Integration (CI) Pipeline Execution
+- **Step 3**: Create a New Release
+- **Step 4**: Navigate to the Actions Page
 
 >Why run the Continuous Deployment pipeline on release instead of on push? 🤔
 
 >In our setup, we decided not to trigger the Continuous Deployment (CD) pipeline every time changes are pushed to the main branch. Instead, we trigger it only when a new release is created. This gives the team more control over when updates are deployed to the production environment.
 
-- Step 5: Access the Live Application
+- **Step 5**: Access the Live Application
