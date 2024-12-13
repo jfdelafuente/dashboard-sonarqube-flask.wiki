@@ -79,7 +79,7 @@ gcloud artifacts repositories create my-repository \
     ```bash
     cd ~/dashboard-sonarqube-flask/
     COMMIT_ID="$(git rev-parse --short=7 HEAD)"
-    gcloud builds submit --tag="us-central1-docker.pkg.dev/${PROJECT_ID}/my-repository/sonar-flask-cloudbuild:${COMMIT_ID}" .
+    gcloud builds submit --tag="${REGION}-docker.pkg.dev/${PROJECT_ID}/my-repository/sonar-flask-cloudbuild:${COMMIT_ID}" .
     ```
     Cloud Build transmite los registros que generó la creación de la imagen de contenedor a tu terminal cuando ejecutas este comando.
 
