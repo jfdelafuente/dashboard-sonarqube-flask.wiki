@@ -59,8 +59,8 @@ gcloud artifacts repositories create my-repository \
 - **Step 2: Crear repositorios de GitHub**
 
     Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios en GitHub:
-        - Repositorio app: contiene el código fuente de la aplicación.
-        - Repositorio env: Contiene los manifiestos para la implementación de Kubernetes.
+        - Repositorio _dashboard-sonarqube-flask-app_: contiene el código fuente de la aplicación.
+        - Repositorio _dashboard-sonarqube-flask-env_: Contiene los manifiestos para la implementación de Kubernetes.
 
     Clona el código de ejemplo desde GitHub.
     ```bash
@@ -101,12 +101,13 @@ gcloud artifacts repositories create my-repository \
 
 - **Step** 5: Crear una canalización de CD
 
-Cloud Build también se usa para la canalización de entrega continua. La canalización se ejecuta cada vez que se envía una confirmación a la rama candidate del repositorio hello-cloudbuild-env. La canalización aplica la versión nueva del manifiesto al clúster de Kubernetes y, si lo hace correctamente, copia el manifiesto en la rama production. Este proceso tiene las siguientes propiedades:
+Cloud Build se usa para realizar el flujo de trabajo de la entrega continua. El flujo de trabajo se ejecuta cada vez que se envía una confirmación a la rama candidate del repositorio dashboard-sonarqube-flask-env. La canalización aplica la versión nueva del manifiesto al clúster de Kubernetes y, si lo hace correctamente, copia el manifiesto en la rama production. Este proceso tiene las siguientes propiedades:
 
-La rama candidate es un historial de los intentos de implementación.
-La rama production es un historial de las implementaciones correctas.
-En Cloud Build, tienes una vista de las implementaciones fallidas y correctas.
-Puedes revertir cualquier implementación anterior si vuelves a ejecutar la compilación correspondiente en Cloud Build. Una reversión también actualiza la rama production para reflejar verdaderamente el historial de implementaciones.
+    - La rama _candidate_ es un historial de los intentos de implementación.
+    - La rama _production_ es un historial de las implementaciones correctas.
+    - En Cloud Build, tienes una vista de las implementaciones fallidas y correctas.
+    - Puedes revertir cualquier implementación anterior si vuelves a ejecutar la compilación correspondiente en Cloud Build. Una reversión también actualiza la rama production para reflejar verdaderamente el historial de implementaciones.
+
 Modificarás la canalización de integración continua para actualizar la rama candidate del repositorio hello-cloudbuild-env, lo que activa la canalización de entrega continua.
 
 - **Step** 6: Probar la canalización de CI/CD
