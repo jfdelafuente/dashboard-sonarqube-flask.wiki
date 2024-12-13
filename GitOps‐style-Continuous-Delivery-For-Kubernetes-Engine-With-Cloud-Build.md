@@ -1,4 +1,4 @@
-## Introducción
+## ✨ Introducción
 
 This repository contains the code used in the [GitOps-style Continuous Delivery with Cloud Build](https://cloud.google.com/kubernetes-engine/docs/tutorials/gitops-cloud-build) tutorial.
 
@@ -15,3 +15,10 @@ In the end, you have a system where:
 - The production branch is a history of the successful deployments.
 - You have a view of successful and failed deployments in Cloud Build.
 - You can rollback to any previous deployment by re-executing the corresponding job in Cloud Build. A rollback also updates the production branch to - truthfully reflect the history of deployments.
+
+## ✨ Implementación
+- **Step** 1: Crear repositorios de Git en Cloud Source Repositories
+- **Step** 2:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry
+- **Step** 3:Crear una canalización de CI
+- **Step** 4:Crear una canalización de CD
+- **Step** 5:Probar la canalización de CI/CD
