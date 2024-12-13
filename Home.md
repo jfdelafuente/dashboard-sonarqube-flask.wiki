@@ -51,3 +51,5 @@ Visit `http://localhost:5005` in your browser. The app should be up & running.
 
 Una parte clave de GitOps es la idea de “entornos como código”, que describen tus implementaciones de forma declarativa con archivos (por ejemplo, los manifiestos de Kubernetes) almacenados en un repositorio de Git.
 
+En este ejemplo, crearás una flujo de trabajo CI/CD que compila una imagen de contenedor desde el código confirmado, la almacena en [Artifact Registry](https://cloud.google.com/artifact-registry?hl=es-419), actualiza un manifiesto de Kubernetes en un repositorio de Git y, luego, implementa la aplicación en Google Kubernetes Engine (GKE) con ese manifiesto de forma automática.
+
