@@ -59,6 +59,10 @@ gcloud container clusters create-auto sonar-cloudbuild \
 ```
 
 - **Step** 2: Crear repositorios de GitHub
+Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios:
+- Repositorio app: contiene el código fuente de la aplicación.
+- Repositorio env: Contiene los manifiestos para la implementación de Kubernetes.
+
 - **Step** 3:Crear una imagen de contenedor con Cloud Build y almacenarla en Artifact Registry
 - **Step** 4:Crear una canalización de CI
 - **Step** 5:Crear una canalización de CD
