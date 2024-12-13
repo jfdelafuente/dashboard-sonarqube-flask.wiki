@@ -50,3 +50,5 @@ Visit `http://localhost:5005` in your browser. The app should be up & running.
 
 ### 🌐 GitOps-style Continuous Delivery with Cloud Build [[link]](https://github.com/jfdelafuente/dashboard-sonarqube-flask/wiki/GitOps%E2%80%90style-Continuous-Delivery-For-Kubernetes-Engine-With-Cloud-Build)
 
+Una parte clave de GitOps es la idea de “entornos como código”, que describen tus implementaciones de forma declarativa con archivos (por ejemplo, los manifiestos de Kubernetes) almacenados en un repositorio de Git.
+
