@@ -88,6 +88,7 @@ gcloud artifacts repositories create my-repository \
 - **Step 4:Crear una canalización de CI**
 
     Ahora configurarás Cloud Build para ejecutar automáticamente test unitarios, compilar la imagen de contenedor y enviarla a Artifact Registry. Enviar una confirmación nueva a GitHub activa automáticamente este flujo de trabajo. El archivo **cloudbuild.yaml** incluido en el código es la configuración de dicho flujo de trabajo(pipeline).
+
         1. Abre la página Activadores de Cloud Build.
         2. Haz clic en Crear activador.
         3. En Cloud Shell, envía el código de la aplicación a Cloud Source Repositories para activar la canalización de IC en Cloud Build.
