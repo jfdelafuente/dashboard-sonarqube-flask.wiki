@@ -47,7 +47,6 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
     ```bash
     gcloud services enable container.googleapis.com \
         cloudbuild.googleapis.com \
-        sourcerepo.googleapis.com \
         artifactregistry.googleapis.com
     ```
 
