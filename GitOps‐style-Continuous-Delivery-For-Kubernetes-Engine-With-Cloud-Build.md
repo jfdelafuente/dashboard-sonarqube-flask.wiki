@@ -59,8 +59,10 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
     Crea un clúster estándar de un nodo llamado sonar-cloudbuild:
 
     ```bash
-    gcloud container clusters create-auto sonar-cloudbuild \
-        --region us-central1
+    gcloud container clusters create dashboard-sonar-cluster \
+      --zone $ZONE \
+      --num-nodes=3 --min-nodes=2 --max-nodes=6 --enable-autoscaling \
+      --release-channel=regular
     ```
 
 - **Step 2: Crear repositorios de GitHub**
