@@ -43,6 +43,7 @@ Visit `http://localhost:5005` in your browser. The app should be up & running.
 
 ## ✨ Distintos modos de Integración
 
+![optionscicd](https://github.com/user-attachments/assets/77876df7-5543-4954-8c2b-f1ba28f0421a)
 
 
 ### 🌐 Integración CI/CD con Github Actions [[link]](https://github.com/jfdelafuente/dashboard-sonarqube-flask/wiki/CI-CD-con-Github-Actions)
