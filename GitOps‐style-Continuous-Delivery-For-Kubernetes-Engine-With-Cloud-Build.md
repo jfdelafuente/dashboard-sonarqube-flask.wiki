@@ -102,7 +102,7 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
     ```bash
     cd ~/dashboard-sonarqube-flask/
     COMMIT_ID="$(git rev-parse --short=7 HEAD)"
-    gcloud builds submit --tag="${REGION}-docker.pkg.dev/${PROJECT_ID}/my-repository/dashboard-sonar-flask-cloudbuild:${COMMIT_ID}" .
+    gcloud builds submit --tag="${REGION}-docker.pkg.dev/${PROJECT_ID}/my-repository/dashboard-sonar-flask:${COMMIT_ID}" .
     ```
 
     Cloud Build transmite los registros que generó la creación de la imagen de contenedor a tu terminal cuando ejecutas este comando.
