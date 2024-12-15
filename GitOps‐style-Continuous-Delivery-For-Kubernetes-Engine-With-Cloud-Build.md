@@ -4,9 +4,9 @@
 
 This repository contains the code used in the [GitOps-style Continuous Delivery with Cloud Build](https://cloud.google.com/kubernetes-engine/docs/tutorials/gitops-cloud-build) tutorial.
 
-GitOps is a Continuous Delivery approach [first described by Weaveworks](https://www.weave.works/blog/gitops-operations-by-pull-request) that is popular in the Kubernetes community. A key part of GitOps is the idea of "environments-as-code": describing your deployments declaratively by files (for example, Kubernetes manifests) stored in a Git repository.
+GitOps es un enfoque de entrega continua descrito por primera vez por Weaveworks que es popular en la comunidad de Kubernetes. Una parte clave de GitOps es la idea de "environments-as-code": describir sus implementaciones de manera declarativa mediante archivos (por ejemplo, manifiestos de Kubernetes) almacenados en un repositorio de Git.
 
-In this tutorial, you create a CI/CD pipeline that automatically builds a container image from commited code, stores the image in Google Artifact Registry, updates a Kubernetes manifest in a Git repository and triggers a deployment to Kubernetes Engine using that manifest.
+En este tutorial, creará una canalización de CI/CD que crea automáticamente una imagen de contenedor a partir del código confirmado, almacena la imagen en Google Artifact Registry, actualiza un manifiesto de Kubernetes en un repositorio de Git y activa una implementación en Kubernetes Engine utilizando ese manifiesto.
 
 This tutorial uses two Git repositories: one for the application —the app repository— and one for storing the deployment manifests —the env repository. When a change is pushed to the application repository, tests are run, a container image is built and pushed to Artifact Registry. Once the image is pushed, the deployment manifests are updated to use that new image and they are pushed to the candidate branch of the env repository. This triggers the actual deployment in Kubernetes. Once the deployment is finished, the new manifests are copied over to the production branch of the env repository.
 ![gitops-tutorial-pipeline-flow](https://github.com/user-attachments/assets/330e5355-4f67-4991-a48c-74711f89733e)
