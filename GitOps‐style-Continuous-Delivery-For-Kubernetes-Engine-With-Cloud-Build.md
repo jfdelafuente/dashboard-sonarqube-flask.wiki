@@ -55,7 +55,7 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
     ```bash
     gcloud artifacts repositories create my-repository \
     --repository-format=docker \
-    --location=us-central1
+    --location=$REGION
     ```
 
 4. En Cloud Shell, crea un clúster de GKE que usarás para implementar la aplicación de ejemplo de este instructivo.
@@ -69,7 +69,7 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
       --release-channel=regular
     ```
 
-    NOTA IMPORTANTE: Todas estas acciones están incluidas en los scripts que encontaras en *~/dashboard-sonarqube-flask/k8s*
+    > NOTA IMPORTANTE: Todas estas acciones están incluidas en los scripts que encontraras en *~/dashboard-sonarqube-flask/k8s*
 
     ```bash
     cd ~/dashboard-sonarqube-flask/k8s
