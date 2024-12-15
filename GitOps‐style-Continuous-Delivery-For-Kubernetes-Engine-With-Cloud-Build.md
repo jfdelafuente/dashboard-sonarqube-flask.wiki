@@ -65,6 +65,17 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
       --release-channel=regular
     ```
 
+    NOTA IMPORTANTE: Todas estas acciones están incluidas en los scripts que encontaras en *~/dashboard-sonarqube-flask/k8s*
+
+    ```bash
+    cd ~/dashboard-sonarqube-flask/k8s
+    # Actualizamos las variables
+    source env.sh
+    # Create a Google Artifact Registry called my-repository in the specified region
+    # Create a GKE Standard cluster called dashboard-sonar-cluster
+    source deployment.sh
+    ```
+
 - **Step 2: Crear repositorios de GitHub**
 
     Para implementar en modelo "GitOps" crearemos 2 nuevos repositorios en GitHub:
