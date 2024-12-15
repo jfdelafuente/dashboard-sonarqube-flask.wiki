@@ -50,6 +50,10 @@ Visit `http://localhost:5005` in your browser. The app should be up & running.
 
 [GitHub Actions](https://github.com/features/actions) is a feature on GitHub that enables you to implement CI/CD in your project repository.
 
+Un flujo de trabajo de **GitHub Actions** se activa en respuesta a un evento, como la inserción de código. El flujo de trabajo se compone de uno o más trabajos que pueden ejecutarse de forma secuencial o en paralelo. Cada trabajo se compone de uno o más pasos secuenciales, que pueden ser scripts o flujos de trabajo reutilizables. Tenga en cuenta que cada trabajo se ejecuta en su propio ejecutor, es decir, una máquina que ejecuta los pasos del trabajo.
+
+Cada flujo de trabajo se define mediante un archivo *yaml* y se almacena en el directorio *.github/workflows* de su repositorio.
+
 ### 🌐 GitOps-style Continuous Delivery with Cloud Build [[link]](https://github.com/jfdelafuente/dashboard-sonarqube-flask/wiki/GitOps%E2%80%90style-Continuous-Delivery-For-Kubernetes-Engine-With-Cloud-Build)
 
 Una parte clave de GitOps es la idea de “entornos como código”, que describen tus implementaciones de forma declarativa con archivos (por ejemplo, los manifiestos de Kubernetes) almacenados en un repositorio de Git.
