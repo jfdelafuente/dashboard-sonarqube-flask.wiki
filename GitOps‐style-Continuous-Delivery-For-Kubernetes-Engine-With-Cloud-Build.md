@@ -146,7 +146,30 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
         --role=roles/container.developer
     ```
 
-2. Inicializa el repositorio hello-cloudbuild-env
+2. Inicializa el repositorio dashboard-sonarqube-flask-env
+
+   Debes inicializar el repositorio dashboard-sonarqube-flask-env con dos ramas (production y candidate) y un archivo de configuración de Cloud Build que describa el proceso de implementación.
+
+```bash
+cd ~
+cd ~/dashboard-sonarqube-flask-env/
+git checkout -b production
+touch ./cloudbuild.yaml
+# Completa el fichoro cloudbuild.yaml
+git add .
+git commit -m "Create cloudbuild.yaml for deployment"
+```
+
+   El archivo cloudbuild-delivery.yaml describe el proceso de implementación que se ejecutará en Cloud Build. Este tiene dos pasos:
+
+      Cloud Build aplica el manifiesto en el clúster de GKE.
+      Si lo hace correctamente, Cloud Build lo copia en la rama production.
+
+```bash
+git checkout -b candidate
+git push origin production
+git push origin candidate
+```
 
 3. Crea un activador para el flujo de trabajo de CD(entrega continua)
 
