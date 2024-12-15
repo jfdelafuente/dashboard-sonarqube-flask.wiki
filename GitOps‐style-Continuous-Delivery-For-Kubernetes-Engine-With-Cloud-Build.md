@@ -8,7 +8,12 @@ GitOps es un enfoque de entrega continua descrito por primera vez por Weaveworks
 
 En este tutorial, creará una canalización de CI/CD que crea automáticamente una imagen de contenedor a partir del código confirmado, almacena la imagen en Google Artifact Registry, actualiza un manifiesto de Kubernetes en un repositorio de Git y activa una implementación en Kubernetes Engine utilizando ese manifiesto.
 
-This tutorial uses two Git repositories: one for the application —the app repository— and one for storing the deployment manifests —the env repository. When a change is pushed to the application repository, tests are run, a container image is built and pushed to Artifact Registry. Once the image is pushed, the deployment manifests are updated to use that new image and they are pushed to the candidate branch of the env repository. This triggers the actual deployment in Kubernetes. Once the deployment is finished, the new manifests are copied over to the production branch of the env repository.
+Este tutorial utiliza dos repositorios de Git: uno para la aplicación *(el repositorio de aplicaciones)* y otro para almacenar los manifiestos de implementación *(el repositorio env)*.
+
+Cuando se envía un cambio al *repositorio de la aplicación*, se ejecutan pruebas, se crea una imagen de contenedor y se envía a Artifact Registry.
+
+Una vez que se envía la imagen, los manifiestos de implementación se actualizan para usar esa nueva imagen y se envían a la rama candidata del repositorio env. Esto activa la implementación real en Kubernetes. Una vez que finaliza la implementación, los nuevos manifiestos se copian a la rama de producción del repositorio *env*.
+
 ![gitops-tutorial-pipeline-flow](https://github.com/user-attachments/assets/330e5355-4f67-4991-a48c-74711f89733e)
 
 In the end, you have a system where:
