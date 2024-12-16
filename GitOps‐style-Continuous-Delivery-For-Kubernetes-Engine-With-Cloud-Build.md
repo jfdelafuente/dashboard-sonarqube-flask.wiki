@@ -129,15 +129,15 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
     4. Abre la consola de Cloud Build. Aparecerán las compilaciones ejecutadas y las que finalizaron recientemente.
 
 - **Step 5: Crear una canalización de CD**
-  
+
     Cloud Build se usa para realizar el flujo de trabajo de la entrega continua. El flujo de trabajo se ejecuta cada vez que se envía una confirmación a la rama candidate del repositorio dashboard-sonarqube-flask-env. La canalización aplica la versión nueva del manifiesto al clúster de Kubernetes y, si lo hace correctamente, copia el manifiesto en la rama production. Este proceso tiene las siguientes propiedades:
 
-  - La rama _candidate_ es un historial de los intentos de implementación.
-  - La rama _production_ es un historial de las implementaciones correctas.
+  - La rama *candidate* es un historial de los intentos de implementación.
+  - La rama *production* es un historial de las implementaciones correctas.
   - En Cloud Build, tienes una vista de las implementaciones fallidas y correctas.
   - Puedes revertir cualquier implementación anterior si vuelves a ejecutar la compilación correspondiente en Cloud Build. Una reversión también actualiza la rama production para reflejar verdaderamente el historial de implementaciones.
 
-    Modificarás el flujo de CI(integración continua) para actualizar la rama candidate del repositorio dashboard-sonarqube-flask-env, lo que activa la canalización de entrega continua.
+Modificarás el flujo de CI(integración continua) para actualizar la rama candidate del repositorio dashboard-sonarqube-flask-env, lo que activa la canalización de entrega continua.
 
 1. Otorga acceso de GKE a Cloud Build
 
@@ -170,6 +170,7 @@ Esta fase se puede hacer a través de la Cloud Shell (entorno de shell interacti
       Si lo hace correctamente, Cloud Build lo copia en la rama production.
 
    Crea la rama candidate y envía ambas ramas para que estén disponibles en GitHub.
+
    ```bash
    git checkout -b candidate
    git push origin production
